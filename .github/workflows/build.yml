@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -20,3 +23,19 @@ jobs:
           name: DbUpdater
           path: DbUpdater/bin/Release/net48/
           if-no-files-found: error
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path DbUpdater/bin/Release/net48/* -DestinationPath DbUpdater.zip
+
+      # نسخة ثابتة للتحميل من صفحة Releases (آخر build دايمًا)
+      - name: Publish "latest" release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest DbUpdater.zip \
+            --target "${{ github.sha }}" \
+            --title "DbUpdater - آخر نسخة" \
+            --notes "فك الضغط عن DbUpdater.zip في فولدر وشغّل DbUpdater.exe. انقل الفولدر كله مع بعض. Build: ${{ github.sha }}"
