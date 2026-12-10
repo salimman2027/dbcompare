@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+# runtime files the app creates next to the exe
+settings.xml
+history.csv
+Logs/
+Scripts/
+Releases/

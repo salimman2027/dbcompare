@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>DbUpdater</AssemblyName>
+    <RootNamespace>DbUpdater</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Version>1.0.0</Version>
+    <Product>DbUpdater</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- مكتبة مايكروسوفت للـ dacpac والمقارنة (نفس اللي جوه Visual Studio) -->
+    <PackageReference Include="Microsoft.SqlServer.DacFx" Version="170.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+</Project>
