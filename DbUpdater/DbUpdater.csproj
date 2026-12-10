@@ -12,6 +12,8 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
     <Version>1.0.0</Version>
     <Product>DbUpdater</Product>
+    <!-- من غير فولدرات الترجمة (de, fr, ja...) بتاعة مكتبات مايكروسوفت -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
